@@ -310,24 +310,24 @@ class DependencyContainer extends Field
 
             // dependsOnNullOrZero
             if (array_key_exists('nullOrZero', $dependency)
-                && in_array($request->get($dependency['property']), [null, 0, '0', ''], true)) {
+                && in_array($request->input($dependency['property']), [null, 0, '0', ''], true)) {
                 $satisfiedCounts++;
             }
 
             // dependsOnIn
             if (array_key_exists('in', $dependency)
-                && in_array($request->get($dependency['property']), $dependency['in'])) {
+                && in_array($request->input($dependency['property']), $dependency['in'])) {
                 $satisfiedCounts++;
             }
 
             // dependsOnNotIn
             if (array_key_exists('notin', $dependency)
-                && !in_array($request->get($dependency['property']), $dependency['notin'])) {
+                && !in_array($request->input($dependency['property']), $dependency['notin'])) {
                 $satisfiedCounts++;
             }
 
             // dependsOnNot
-            if (array_key_exists('not', $dependency) && $dependency['not'] != $request->get($dependency['property'])) {
+            if (array_key_exists('not', $dependency) && $dependency['not'] != $request->input($dependency['property'])) {
                 $satisfiedCounts++;
             }
 
@@ -337,10 +337,10 @@ class DependencyContainer extends Field
                 && !array_key_exists('notin', $dependency)
                 && !array_key_exists('nullOrZero', $dependency)) {
                 if ($dependency['value'] instanceof BackedEnum) {
-                    if ($dependency['value']->value == $request->get($dependency['property'])) {
+                    if ($dependency['value']->value == $request->input($dependency['property'])) {
                         $satisfiedCounts++;
                     }
-                } elseif ($dependency['value'] == $request->get($dependency['property'])) {
+                } elseif ($dependency['value'] == $request->input($dependency['property'])) {
                     $satisfiedCounts++;
                 }
             }
